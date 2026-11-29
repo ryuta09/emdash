@@ -1,0 +1,53 @@
+---
+/**
+ * Portable Text `timeline` block, added to the editor by src/plugins/timeline.
+ * Vertical line, one dot per item; `current` items get the accent dot.
+ */
+export interface Props {
+	node: {
+		_type: "timeline";
+		_key: string;
+		items?: Array<{
+			period?: string;
+			title?: string;
+			body?: string;
+			current?: boolean;
+		}>;
+	};
+}
+
+const items = (Astro.props.node?.items ?? []).filter((item) => item.title || item.period || item.body);
+
+if (items.length === 0) {
+	return null;
+}
+---
+
+<!--
+	`!` beats the unlayered `.page-prose` margins/sizes in global.css,
+	which otherwise win over Tailwind utilities.
+-->
+<ol class="not-prose relative my-8 ml-1.5 list-none border-l border-card-border p-0! sm:my-10">
+	{
+		items.map((item) => (
+			<li class="relative m-0! pb-6 pl-5! last:pb-0 sm:pb-8 sm:pl-8!">
+				<span
+					aria-hidden="true"
+					class:list={[
+						"absolute top-1.5 -left-[5.5px] size-2.5 rounded-full sm:-left-[6.5px] sm:size-3",
+						item.current ? "bg-toc-accent" : "bg-card-border",
+					]}
+				/>
+				{item.period && <p class="m-0! font-mono text-xs text-text sm:text-sm">{item.period}</p>}
+				{item.title && (
+					<h3 class="m-0! mt-1! text-base! leading-snug! font-heading text-text sm:text-lg!">{item.title}</h3>
+				)}
+				{item.body && (
+					<p class="m-0! mt-1.5! text-sm leading-relaxed whitespace-pre-line text-text sm:text-base">
+						{item.body}
+					</p>
+				)}
+			</li>
+		))
+	}
+</ol>
