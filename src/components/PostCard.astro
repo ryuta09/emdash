@@ -40,13 +40,13 @@ const formattedDate = date
 		{
 			featuredImage ? (
 				<div
-					class="mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-surface [&_img]:size-full [&_img]:object-cover [&_img]:[transition:transform_0.3s_ease] group-hover:[&_img]:[transform:scale(1.03)]"
+					class="mb-4 aspect-video overflow-hidden rounded-lg bg-surface [&_img]:size-full! [&_img]:object-cover [&_img]:[transition:transform_0.3s_ease] group-hover:[&_img]:[transform:scale(1.03)]"
 					{...edit?.featured_image}
 				>
 					<Image image={featuredImage} />
 				</div>
 			) : (
-				<div class="mb-4 aspect-[16/10] rounded-lg bg-surface" />
+				<div class="mb-4 aspect-video rounded-lg bg-surface" />
 			)
 		}
 		<div class="flex-1">
